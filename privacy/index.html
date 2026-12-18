@@ -267,14 +267,18 @@
           </div>
         </div>
         <div class="row">
-          <h3>Google Sheets save (optional)</h3>
+          <h3>Google Sheets sync (optional)</h3>
           <div class="text">
-            <p>If you turn on Google Sheets in Settings, you sign in with your Google account and OnePane makes a sheet
+            <p>If you turn on Sync in Settings, you sign in with your Google account and OnePane makes a sheet
               named OnePane in <em>your own</em> Google Drive: your to-dos and My calendar's events, one line each, and a
-              copy of the app's data and settings, so a new phone can bring them back. The app asks only for the files it
+              copy of the app's data and settings. Every phone or tablet signed in with the same account syncs with that
+              sheet both ways, and a new phone gets everything back. The app asks only for the files it
               made itself (it cannot see your other Drive files or sheets) and your email address, which it shows so
               you know which account is used. I never see the sheet or your email.</p>
-            <p><b>To stop:</b> turn Google Sheets off in the app's Settings; to take the app's access away completely,
+            <p>If your account has more than one OnePane sheet (for example, two phones each made one), OnePane uses the
+              first one made, adds what is on the others to it, and renames the others "OnePane (old copy)". It never
+              deletes a sheet.</p>
+            <p><b>To stop:</b> turn Sync off in the app's Settings; to take the app's access away completely,
               remove OnePane at <a href="https://myaccount.google.com/permissions">your Google account's third-party
               access</a>. The sheet stays in your Google Drive until you delete it.</p>
             <p>OnePane's use and transfer of information received from Google APIs to any other app will adhere to the
@@ -288,7 +292,10 @@
           <div class="text">
             <p>Read on your phone to show your calendars' events in the app and the widget. When you save an event to
               one of your calendars, or change or delete one of its events, OnePane writes it there on your phone, and
-              that calendar's own account (Google, Samsung) syncs it as it always does. Nothing from it is sent to me.</p>
+              that calendar's own account (Google, Samsung) syncs it as it always does. When you press Sync now, OnePane
+              asks your phone to fetch those accounts' calendars, checks whether the phone is still fetching them, and
+              shows the accounts' names on the Sync page. Your calendar events are never put on the OnePane sheet.
+              Nothing from it is sent to me.</p>
           </div>
         </div>
         <div class="row">
