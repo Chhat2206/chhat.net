@@ -652,11 +652,19 @@
     });
   }
 
-  function chipInView() {
+  // The lit chip is brought on screen only when it is not: a chip you tapped is already there, so the row never
+  // jumps under your finger, and once you have swiped the row yourself, loading never moves it again.
+  var swiped = false;
+  function chipInView(smooth) {
     var a = document.querySelector(".chips a[aria-current]");
-    var row = a && a.parentNode;
-    if (row) row.scrollLeft = a.offsetLeft - row.offsetLeft - (row.clientWidth - a.offsetWidth) / 2;
+    if (!a) return;
+    var row = a.parentNode, pad = 16, s = row.scrollLeft, w = row.clientWidth;
+    var l = a.offsetLeft, r = l + a.offsetWidth, to = s;
+    if (l - pad < s) to = l - pad;
+    else if (r + pad > s + w) to = r + pad - w;
+    if (Math.abs(to - s) > 1) row.scrollTo({ left: to, behavior: smooth ? "smooth" : "auto" });
   }
+  function settle() { if (!swiped) chipInView(false); }
 
   function route(atLoad) {
     var hash = decodeURIComponent(location.hash.slice(1));
@@ -680,17 +688,21 @@
   }
 
   route(true);
-  chipInView();
-  window.addEventListener("hashchange", chipInView);
-  window.addEventListener("resize", chipInView);
-  window.addEventListener("load", function () { chipInView(); setTimeout(chipInView, 300); setTimeout(chipInView, 1200); });
-  if (window.ResizeObserver) {
-    var ro = new ResizeObserver(chipInView);
-    document.querySelectorAll(".chips a").forEach(function (a) { ro.observe(a); });
-  }
-  window.addEventListener("hashchange", function () { route(false); });
-  // The browser may jump to the app's section after this script runs; an app's page starts at the top.
-  window.addEventListener("load", function () { if (current) window.scrollTo(0, 0); });
+  settle();
+  var chips = document.querySelector(".chips");
+  ["touchstart", "pointerdown", "wheel"].forEach(function (t) {
+    chips.addEventListener(t, function () { swiped = true; }, { passive: true });
+  });
+  window.addEventListener("load", function () { if (current) window.scrollTo(0, 0); settle(); });
+  if (document.fonts) document.fonts.ready.then(settle);
+  window.addEventListener("hashchange", function () { route(false); chipInView(true); });
+  // Only a change of width (a phone turned round) re-checks; the address bar hiding while you read changes the height only.
+  var lastW = window.innerWidth;
+  window.addEventListener("resize", function () {
+    if (window.innerWidth === lastW) return;
+    lastW = window.innerWidth;
+    chipInView(false);
+  });
 })();
 </script>
 </body>
