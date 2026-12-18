@@ -1,0 +1,28 @@
+/* Privacy page only; fonts, colours, rows and contact come from ../style.css */
+
+/* Content order: in the full policy "All the apps" comes first; in one app's view it follows that app */
+.content { display: flex; flex-direction: column; }
+.one-app .shared { order: 2; }
+.one-app .contact { order: 3; }
+
+/* Section headings (full policy only) */
+.section-title {
+  margin: 72px 0 0; padding-top: 16px;
+  font-family: var(--display); font-weight: 700;
+  font-size: clamp(34px, 6vw, 48px); line-height: 1.05; letter-spacing: -0.03em;
+}
+.content > section:first-child .section-title { margin-top: 0; }
+.section-lede { margin: 20px 0 8px; max-width: 660px; font-size: 18px; line-height: 1.6; color: var(--body); }
+
+/* One app's view: no repeated headings, rows run on from the app's own */
+.one-app .section-title,
+.one-app .shared > .section-lede { display: none; }
+.one-app .app .section-lede { margin-top: 0; font-size: 20px; line-height: 1.55; }
+.one-app .app .rows { border-bottom: 0; }
+/* The browser jumps to #labelcam etc. on load; on that app's own page this lands at the top instead */
+.one-app section.app { scroll-margin-top: 100vh; }
+.one-app .shared .rows { margin-top: 0; }
+.one-app .hero-lede { display: none; }
+.full .kicker,
+.full .app-lede { display: none; }
+[hidden] { display: none !important; }
