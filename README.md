@@ -4,4 +4,5 @@ The public site for Chhat's Play Store apps, served by GitHub Pages at https://c
 
 - `/` the apps, `/cardtally/` CardTally's homepage (Google OAuth verification), `/privacy/` the privacy policy for every app (`#cards`, `#labelcam`, ...).
 - Contact: chhat.apps@gmail.com.
-- chhat2206.github.io keeps the old pages (Play listings, app-ads.txt, the /apps install page); the privacy policy is edited here.
+- chhat2206.github.io keeps app-ads.txt and the /apps install page; its old home and privacy pages send you here.
+- The look is direction A of store-apps `listing/website/round-1` (2026-12-18). The privacy page keeps its words; long paragraphs are one point per sentence.

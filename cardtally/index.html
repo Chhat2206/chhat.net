@@ -4,66 +4,119 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CardTally: Family Card Tracker</title>
-<meta name="description" content="CardTally keeps your family's credit card purchases in one place: every purchase, who made it, what is due when, and who owes what.">
-<link rel="preload" href="../fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../style.css?v=4">
+<meta name="description" content="CardTally keeps your family's credit card purchases in one place: who bought what, what is due when, and who owes what.">
 <style>
-.app-list ul { list-style: disc; margin: 8px 0 0; padding-left: 22px; color: var(--body); }
-.app-list li li { padding: 4px 0; border: 0; }
-.app-list p + p { margin-top: 10px; }
+@font-face { font-family: Bricolage; src: url(../assets/fonts/BricolageGrotesque.ttf) format('truetype'); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: Fraunces; src: url(../assets/fonts/Fraunces.ttf) format('truetype'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: DMSans; src: url(../assets/fonts/DMSans.ttf) format('truetype'); font-weight: 100 1000; font-display: swap; }
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+.ic { flex: none; }
+
+:root { --bg: #f6f7f9; --card: #fff; --ink: #0d1117; --body: #4a5361; --mute: #8a93a1; --line: #e5e8ec; }
+body { background: var(--bg); color: var(--ink); font: 400 17px/1.55 DMSans, system-ui, sans-serif; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+nav { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; }
+.brand { font: 700 20px/1 Bricolage, sans-serif; letter-spacing: -.02em; text-decoration: none; }
+nav .links { display: flex; gap: 22px; font-size: 15px; color: var(--body); }
+nav .links a { text-decoration: none; }
+h1, h2, h3 { font-family: Bricolage, sans-serif; letter-spacing: -.035em; margin: 0; }
+.hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: 40px; align-items: center; padding: 40px 0 72px; }
+.hero h1 { font-size: clamp(44px, 7vw, 80px); line-height: .98; font-weight: 750; }
+.hero p { font-size: 19px; color: var(--body); max-width: 440px; margin: 22px 0 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
+.chips span { background: #fff; border: 1px solid var(--line); border-radius: 99px; padding: 6px 14px; font-size: 14px; color: var(--body); }
+.fan { position: relative; height: 460px; }
+.fan img { position: absolute; width: 210px; border-radius: 28px; box-shadow: 0 30px 60px -20px rgba(13,17,23,.35); top: 30px; }
+.fan img:nth-child(1) { left: 0; transform: rotate(-8deg) translateY(30px); }
+.fan img:nth-child(2) { left: 50%; margin-left: -105px; z-index: 2; top: 0; }
+.fan img:nth-child(3) { right: 0; transform: rotate(8deg) translateY(30px); }
+.label { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--mute); margin: 0 0 18px; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.app { background: var(--card); border-radius: 26px; overflow: hidden; border: 1px solid var(--line); display: flex; flex-direction: column; transition: transform .2s, box-shadow .2s; }
+.app:hover { transform: translateY(-4px); box-shadow: 0 24px 48px -24px rgba(13,17,23,.28); }
+.app .shot { height: 190px; background: var(--c); position: relative; overflow: hidden; }
+.app .shot img { width: 62%; margin: 28px auto 0; border-radius: 18px; box-shadow: 0 18px 36px -12px rgba(0,0,0,.45); }
+.app .body { padding: 0 22px 22px; position: relative; flex: 1; display: flex; flex-direction: column; }
+.app .icon { width: 64px; height: 64px; border-radius: 16px; margin-top: -32px; border: 4px solid #fff; box-sizing: content-box; position: relative; background: #fff; }
+.app h3 { font-size: 24px; margin-top: 12px; }
+.app .sub { font-size: 14px; color: var(--mute); margin-top: 2px; }
+.app p { color: var(--body); font-size: 15.5px; margin: 10px 0 18px; flex: 1; }
+.btns { display: flex; gap: 8px; flex-wrap: wrap; }
+.btn { display: inline-flex; align-items: center; gap: 7px; padding: 9px 13px; border-radius: 99px; font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.btn.dark { background: var(--ink); color: #fff; }
+.btn.ghost { background: #eef0f3; color: var(--ink); }
+.contact { margin: 72px 0 0; background: var(--ink); color: #fff; border-radius: 30px; padding: 40px; display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
+.contact h2 { font-size: 34px; }
+.contact p { color: #aeb6c2; margin: 6px 0 0; }
+.contact .btn { background: #fff; color: var(--ink); font-size: 16px; padding: 14px 22px; }
+footer { display: flex; justify-content: space-between; color: var(--mute); font-size: 14px; padding: 28px 0 40px; flex-wrap: wrap; gap: 10px; }
+footer a { text-decoration: none; }
+/* CardTally page */
+.ct-hero { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; padding: 30px 0 70px; }
+.ct-hero .icon { width: 84px; height: 84px; border-radius: 22px; }
+.ct-hero h1 { font-size: clamp(48px, 7vw, 76px); margin-top: 20px; line-height: 1; font-weight: 750; }
+.ct-hero .sub { color: var(--mute); font-size: 18px; margin-top: 6px; }
+.ct-hero p { color: var(--body); font-size: 19px; max-width: 460px; margin: 20px 0 26px; }
+.ct-hero .btn { font-size: 16px; padding: 14px 22px; }
+.pair { display: flex; gap: 18px; justify-content: center; background: linear-gradient(160deg, #1d5fd6, #0f3a8f); border-radius: 34px; padding: 40px 20px 0; overflow: hidden; }
+.pair img { width: 44%; border-radius: 22px 22px 0 0; }
+.three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.tile { background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 24px; }
+.tile h3 { font-size: 21px; }
+.tile p { color: var(--body); font-size: 15.5px; margin: 8px 0 0; }
+.tile .ic { color: #1d5fd6; margin-bottom: 14px; }
+.sec { margin-top: 64px; }
+.sec h2 { font-size: clamp(30px, 4.4vw, 44px); line-height: 1.05; }
+.sec .lead { color: var(--body); font-size: 18px; max-width: 620px; margin: 12px 0 26px; }
+.gacc { background: #fff; border: 1px solid var(--line); border-radius: 26px; overflow: hidden; }
+.gacc .row { display: flex; gap: 16px; padding: 20px 24px; border-top: 1px solid var(--line); align-items: flex-start; }
+.gacc .row:first-child { border-top: 0; }
+.gacc .row .ic { color: #1d5fd6; margin-top: 3px; }
+.gacc b { display: block; font-size: 17px; }
+.gacc span { color: var(--body); font-size: 15.5px; }
+.pr { color: #1d5fd6; font-weight: 600; text-decoration: none; display: inline-flex; gap: 6px; align-items: center; margin-top: 18px; }
+@media (max-width: 860px) {
+  .hero, .ct-hero { grid-template-columns: 1fr; padding-bottom: 48px; }
+  .fan { height: 360px; } .fan img { width: 160px; } .fan img:nth-child(2) { margin-left: -80px; }
+  .grid, .three { grid-template-columns: 1fr; }
+  .contact { padding: 30px; }
+}
+
 </style>
 </head>
 <body>
 <div class="wrap">
-
-  <nav class="topnav" aria-label="Site">
-    <a href="../">Apps</a>
-    <a href="./" aria-current="page">CardTally</a>
-    <a href="../privacy/#cards">Privacy policy</a>
-  </nav>
-
-  <header class="hero">
-    <h1>CardTally</h1>
-    <p class="lede">Your family's credit cards in one place: every purchase, who made it, what is due when, and who
-      owes what. An Android app on Google Play.</p>
+  <nav><a class="brand" href="../">chhat.net</a><div class="links"><a href="../">Apps</a><a href="../privacy/#cards">Privacy</a><a href="mailto:chhat.apps@gmail.com">Contact</a></div></nav>
+  <header class="ct-hero">
+    <div>
+      <img class="icon" src="../assets/icons/cardtally.png" alt="CardTally">
+      <h1>CardTally</h1>
+      <div class="sub">Family card tracker</div>
+      <p>Track the family's card bills in one place: who bought what, what is due when, and who owes what.</p>
+      <a class="btn dark" href="https://play.google.com/store/apps/details?id=com.chhat.store.cards"><svg class="pm" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.2 2.4c-.3.3-.5.8-.5 1.4v16.4c0 .6.2 1.1.5 1.4l9.3-9.6z"/><path fill="currentColor" opacity=".75" d="m16.6 15.1-3.1-3.1-9.3 9.6c.4.4 1 .4 1.7 0z"/><path fill="currentColor" opacity=".55" d="M5.9 2.4c-.7-.4-1.3-.4-1.7 0l9.3 9.6 3.1-3.1z"/><path fill="currentColor" opacity=".9" d="m20.3 10.4-3.7-2-3.1 3.6 3.1 3.1 3.7-2.1c1.1-.6 1.1-2 0-2.6z"/></svg>Get it on Google Play</a>
+    </div>
+    <div class="pair"><img src="../assets/shots/cardtally-1.webp" alt="CardTally's cards"><img src="../assets/shots/cardtally-2.webp" alt="CardTally's purchases"></div>
   </header>
-
-  <main>
-    <ul class="app-list">
-      <li>
-        <div class="app-head"><h2>What it does</h2></div>
-        <p>Add a purchase with its amount, card and who bought it. CardTally works out what each card owes and when it
-          is due, and what each person owes, by week, month or year. It can read the amount from a photo of the slip,
-          on the phone itself. It never asks for a card number and does not connect to a bank.</p>
-      </li>
-      <li>
-        <div class="app-head"><h2>How it uses your Google account</h2></div>
-        <p>Signing in with Google is optional. Without it, your purchases stay on your phone.</p>
-        <p>With it, CardTally keeps your purchases in a Google Sheet in your own Google Drive, so your family can use
-          one list from their own phones:</p>
-        <ul>
-          <li><b>Google Sheets</b>: to make your sheet, and to read and write the purchases on it. It also lets a
-            family member open a sheet you shared with them. CardTally opens only the one sheet you made or joined.</li>
-          <li><b>Google Drive, files made by the app</b>: to share the sheet CardTally made with the people you name.</li>
-          <li><b>Your email address</b>: shown in the app, so you know whose sheet it is.</li>
-        </ul>
-        <p>Everything goes straight between your phone and Google. There is no CardTally server: I never see your
-          sheet, your purchases or your email. Nothing is sold, used for ads or shared with anyone else.
-          See the <a href="../privacy/#cards">privacy policy</a>.</p>
-      </li>
-    </ul>
-
-    <footer class="contact">
-      <div class="contact-card">
-        <div>
-          <h2>Questions or a bug?</h2>
-          <p>Write to me, or use Report a problem in the app's Settings.</p>
-          <p><a href="../privacy/#cards">CardTally privacy policy</a></p>
-        </div>
-        <a class="email-button" href="mailto:chhat.apps@gmail.com">chhat.apps@gmail.com</a>
-      </div>
-    </footer>
-  </main>
+  <section class="three"><div class="tile"><h3>Who bought it</h3><p>Every purchase with its card and the person who made it.</p></div><div class="tile"><h3>What is due</h3><p>Each card's cut-off and due date, and what it owes.</p></div><div class="tile"><h3>Who owes what</h3><p>Per person, by week, month or year.</p></div></section>
+  <section class="sec">
+    <h2>How it uses your Google account</h2>
+    <p class="lead">Optional. Without it, your purchases stay on your phone. With it, they live in a Google Sheet in your own Google Drive, so the family shares one list.</p>
+    <div class="gacc"><div class="row"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><line x1="3" x2="21" y1="9" y2="9"/><line x1="3" x2="21" y1="15" y2="15"/><line x1="9" x2="9" y1="9" y2="21"/><line x1="15" x2="15" y1="9" y2="21"/></svg><div><b>Google Sheets</b><span>Makes your sheet and keeps your purchases on it. Opens only the sheet you made or joined.</span></div></div><div class="row"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg><div><b>Files made by CardTally</b><span>Shares that sheet with the people you name.</span></div></div><div class="row"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg><div><b>Your email address</b><span>Shown in the app, so you know whose sheet it is.</span></div></div></div>
+  </section>
+  <section class="sec">
+    <h2>Your data stays yours</h2>
+    <div class="three" style="margin-top:24px"><div class="tile"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg><h3>Straight to Google</h3><p>Your phone talks only to Google, over HTTPS. There is no CardTally server.</p></div><div class="tile"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M4.929 4.929 19.07 19.071"/></svg><h3>Never shared</h3><p>Not sold, not used for ads, not sent to any other service.</p></div><div class="tile"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg><h3>Yours to delete</h3><p>Stop on the phone, remove CardTally from your Google account, delete the sheet.</p></div></div>
+    <a class="pr" href="../privacy/#cards">Read the privacy policy <svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+  </section>
+  <section class="contact">
+    <div><h2>Questions?</h2><p>Write to me, or use Report a problem in CardTally's Settings.</p></div>
+    <a class="btn" href="mailto:chhat.apps@gmail.com"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>chhat.apps@gmail.com</a>
+  </section>
+  <footer><span>© 2026 Chhat</span><a href="../privacy/#cards">CardTally privacy policy</a></footer>
 </div>
 </body>
 </html>
