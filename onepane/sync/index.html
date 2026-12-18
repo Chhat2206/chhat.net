@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>OnePane 1.0.4: Sync</title>
+<meta name="theme-color" content="#000000">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #000; color: #f3f3f5; font: 16px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 900px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1 { font-size: 30px; margin: 0 0 32px; letter-spacing: -0.02em; }
+  h2 { font-size: 20px; margin: 48px 0 14px; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  figure { margin: 0; }
+  figcaption { font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #8b8b96; margin-bottom: 8px; }
+  .after figcaption { color: #5ee08f; }
+  img { display: block; width: 100%; border-radius: 22px; border: 1px solid #24242c; }
+  .crop { height: 0; padding-bottom: 60%; overflow: hidden; border-radius: 22px; border: 1px solid #24242c; position: relative; }
+  .crop img { position: absolute; top: 0; left: 0; border: 0; border-radius: 0; }
+  .none { display: flex; align-items: center; justify-content: center; aspect-ratio: 412 / 915; border-radius: 22px; border: 1px dashed #34343f; color: #8b8b96; padding: 20px; text-align: center; }
+</style></head><body><main>
+<h1>OnePane 1.0.4: Sync</h1>
+
+<h2>Synced</h2>
+<div class="pair">
+  <figure><figcaption>Before</figcaption><img src="before-3-on.png" alt="Before: On, Save now, Open the sheet, Bring back a save, Turn off"></figure>
+  <figure class="after"><figcaption>After</figcaption><img src="after-3-on.png" alt="After: On, Sync now, Open the sheet, Turn off, Google calendars on this phone"></figure>
+</div>
+
+<h2>While it works</h2>
+<div class="pair">
+  <figure><figcaption>Before</figcaption><div class="none">Nothing changed on the page until it finished</div></figure>
+  <figure class="after"><figcaption>After</figcaption><img src="after-2-syncing.png" alt="After: Syncing with a spinner, Fetching the calendars"></figure>
+</div>
+
+<h2>Turning on, on a second phone</h2>
+<div class="pair">
+  <figure><figcaption>Before</figcaption><img src="before-6-second.png" alt="Before: Bring back this save? It replaces what is on this phone now"></figure>
+  <figure class="after"><figcaption>After</figcaption><img src="after-6-second.png" alt="After: straight to On, both phones merged"></figure>
+</div>
+
+<h2>Google does not answer</h2>
+<div class="pair">
+  <figure><figcaption>Before</figcaption><div class="none">Waited without end</div></figure>
+  <figure class="after"><figcaption>After</figcaption><img src="after-5-error.png" alt="After: Google did not answer in time. Try again."></figure>
+</div>
+
+<h2>Settings</h2>
+<div class="pair">
+  <figure><figcaption>Before</figcaption><div class="crop"><img src="before-4-settings.png" alt="Before: Sync on, Saved just now"></div></figure>
+  <figure class="after"><figcaption>After</figcaption><div class="crop"><img src="after-4-settings.png" alt="After: Sync on, Synced just now"></div></figure>
+</div>
+</main></body></html>
