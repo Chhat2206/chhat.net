@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy policy: Chhat's apps</title>
-<meta name="description" content="Privacy policy for LabelCam, Stocks, Kilopack, OnePane, Moonlink Alarm, SayThai and CardTally.">
+<meta name="description" content="Privacy policy for LabelCam, Stocks, Kilopack, OnePane, Moonlink Alarm, Thai by Ear and CardTally.">
 <link rel="stylesheet" href="privacy.css?v=5">
 </head>
 <body class="full" id="top">
@@ -16,7 +16,7 @@
     <p class="kicker">Privacy policy</p>
     <h1 id="title">Privacy policy</h1>
     <p class="updated">Updated 18 December 2026</p>
-    <p class="hero-lede">For LabelCam, Stocks, Kilopack, OnePane, Moonlink Alarm, SayThai and CardTally, Android apps by Chhat.</p>
+    <p class="hero-lede">For LabelCam, Stocks, Kilopack, OnePane, Moonlink Alarm, Thai by Ear and CardTally, Android apps by Chhat.</p>
   </header>
 
   <nav class="topnav chips" aria-label="Apps">
@@ -26,7 +26,7 @@
     <a href="#vacation" data-app="vacation"><img src="../assets/icons/kilopack.png" alt="">Kilopack</a>
     <a href="#planner" data-app="planner"><img src="../assets/icons/onepane.svg" alt="">OnePane</a>
     <a href="#moonlink-alarm" data-app="moonlink-alarm"><img src="../assets/icons/moonlink.png" alt="">Moonlink Alarm</a>
-    <a href="#translate" data-app="translate"><img src="../assets/icons/saythai.png" alt="">SayThai</a>
+    <a href="#translate" data-app="translate"><img src="../assets/icons/saythai.png" alt="">Thai by Ear</a>
     <a href="#cards" data-app="cards"><img src="../assets/icons/cardtally.png" alt="">CardTally</a>
   </nav>
 
@@ -65,7 +65,7 @@
             </ul>
           </div>
         </div>
-        <div class="row" id="drive" data-apps="stocks vacation cards">
+        <div class="row" id="drive" data-apps="stocks vacation cards translate">
           <h3>Google Drive save (optional)</h3>
           <div class="text">
             <ul class="points">
@@ -419,12 +419,12 @@
     </section>
 
     <section class="app" id="translate">
-      <h2 class="section-title"><span id="saythai"></span>SayThai</h2>
+      <h2 class="section-title"><span id="saythai"></span><span id="thai-by-ear"></span>Thai by Ear</h2>
       <ul class="points lede-points">
-              <li>SayThai, an English and Thai translator with readings you can say, has no account, no analytics and no server of its own.</li>
-              <li>Nothing you type in it is sent to me.</li>
-              <li>It shows one small ad under its Translate page (never on the widget), from Google AdMob: see <a href="#ads">Ads</a>.</li>
-              <li>It has no Google Drive save.</li>
+              <li>Thai by Ear (once called SayThai), Thai listening lessons and an English and Thai translator, has no account, no analytics and no server of its own.</li>
+              <li>Nothing you type or answer in it is sent to me.</li>
+              <li>It shows one small ad under its Translate page (never on the widget), and a full-screen ad as a lesson's score comes up (at most one every 4 minutes), from Google AdMob: see <a href="#ads">Ads</a>.</li>
+              <li>Your lessons' progress can be saved to your own Google Drive if you turn it on: see <a href="#drive">Google Drive save</a>.</li>
             </ul>
       <div class="rows">
         <div class="row">
@@ -437,6 +437,17 @@
               <li>The lines you translated are kept on your phone as your history, and shown on the widget if you add it; delete any of them in the app.</li>
               <li>Uninstalling the app deletes them.</li>
               <li>If Android's own backup is turned on for your Google account, Android may include them in that backup, under Google's policy; the app itself sends them nowhere.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="row">
+          <h3>Your lessons</h3>
+          <div class="text">
+            <ul class="points">
+              <li>The lessons are inside the app; doing them sends nothing anywhere.</li>
+              <li>What you heard, answered and got right is kept on your phone, to choose what to ask next and to show your progress.</li>
+              <li>If you turn on Google Drive backup in Settings, a copy goes to a hidden app folder in your own Google Drive (see <a href="#drive">Google Drive save</a>); I never see it.</li>
+              <li>Uninstalling the app deletes what is on the phone.</li>
             </ul>
           </div>
         </div>
@@ -461,8 +472,8 @@
           <div class="text">
             <ul class="points">
               <li>Paid through Google Play under <a href="https://policies.google.com/privacy">Google's privacy policy</a>; I do not get your card or bank details.</li>
-              <li>Coffee is a subscription (50 baht a month, or Google Play's price where you live) that removes the ad while it is paid for; cancel it any time in Google Play.</li>
-              <li>Dinner (700 baht once) and a Custom tip of $30 or more remove it for good, kept by Google Play with your Google account.</li>
+              <li>Coffee is a subscription (50 baht a month, or Google Play's price where you live) that removes the ads while it is paid for; cancel it any time in Google Play.</li>
+              <li>Dinner (700 baht once) and a Custom tip of $30 or more remove them for good, kept by Google Play with your Google account.</li>
             </ul>
           </div>
         </div>
@@ -470,9 +481,9 @@
           <h3>Permissions, and why</h3>
           <div class="text">
             <ul>
-              <li>Internet and network access: to download the language models once, and for the ad and Google Play
-                (tips).</li>
-              <li>Google Play billing: for tips and removing the ad.</li>
+              <li>Internet and network access: to download the language models once, for the ads and Google Play
+                (tips), and for the Google Drive save when you turn it on.</li>
+              <li>Google Play billing: for tips and removing the ads.</li>
               <li>Advertising ID: for the ad (Google AdMob).</li>
             </ul>
           </div>
@@ -628,10 +639,10 @@
     "vacation": "Kilopack",
     "planner": "OnePane",
     "moonlink-alarm": "Moonlink Alarm",
-    "translate": "SayThai",
+    "translate": "Thai by Ear",
     "cards": "CardTally"
   };
-  var ALIASES = { "orbit-alarm": "moonlink-alarm", "moonrise-alarm": "moonlink-alarm", "better-deal": "labelcam", "saythai": "translate", "cardtally": "cards" };
+  var ALIASES = { "orbit-alarm": "moonlink-alarm", "moonrise-alarm": "moonlink-alarm", "better-deal": "labelcam", "saythai": "translate", "thai-by-ear": "translate", "cardtally": "cards" };
   var current = null;
 
   function show(app) {
