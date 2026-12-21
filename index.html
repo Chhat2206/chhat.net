@@ -88,11 +88,11 @@ footer a { text-decoration: none; }
 }
 
 </style>
-<link rel="stylesheet" href="assets/ink.css?v=2">
+<link rel="stylesheet" href="assets/ink.css?v=3">
 </head>
 <body><!--email_off-->
 <div class="wrap">
-  <nav><a class="brand" href="./">chhat.net</a><div class="links"><a href="#apps">Apps</a><a href="privacy/">Privacy</a><a href="mailto:chhat.apps@gmail.com" data-write>Contact</a></div></nav>
+  <nav><a class="brand" href="./">chhat.net</a><div class="links"><a href="#apps">Apps</a><a class="wide" href="#own">Personal</a><a href="#links">Links</a><a href="privacy/">Privacy</a><a href="mailto:chhat.apps@gmail.com" data-write>Contact</a></div></nav>
   <header class="hero">
     <div>
       <h1>Small apps that keep your data yours.</h1>
@@ -104,7 +104,7 @@ footer a { text-decoration: none; }
       <img src="assets/shots/kilopack-1.webp" alt="">
     </div>
   </header>
-  <p class="label" id="apps">The apps</p>
+  <div class="part" id="apps"><svg class="pm" width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.2 2.4c-.3.3-.5.8-.5 1.4v16.4c0 .6.2 1.1.5 1.4l9.3-9.6z"/><path fill="currentColor" opacity=".75" d="m16.6 15.1-3.1-3.1-9.3 9.6c.4.4 1 .4 1.7 0z"/><path fill="currentColor" opacity=".55" d="M5.9 2.4c-.7-.4-1.3-.4-1.7 0l9.3 9.6 3.1-3.1z"/><path fill="currentColor" opacity=".9" d="m20.3 10.4-3.7-2-3.1 3.6 3.1 3.1 3.7-2.1c1.1-.6 1.1-2 0-2.6z"/></svg><h2>On Google Play</h2></div>
   <section class="grid">
       <article class="app" style="--c:#16263a">
         <div class="shot"><img src="assets/shots/moonlink-1.webp" alt="Moonlink on a phone" loading="lazy"></div>
@@ -191,12 +191,35 @@ footer a { text-decoration: none; }
         </div>
       </article>
   </section>
-  <section class="contact">
+  <section class="mine" id="own">
+    <div class="part"><div><h2>Personal projects</h2><p>Made for my family, not on Google Play.</p></div><a class="btn dark" href="https://apps.chhat.net/"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>Download</a></div>
+    <div class="own">
+      <a href="https://apps.chhat.net/"><img src="assets/icons/own/stocks.svg" alt="" width="52" height="52" loading="lazy"><span><b>Ledger</b><small>Money and stocks</small></span></a>
+      <a href="https://apps.chhat.net/"><img src="assets/icons/own/packing.svg" alt="" width="52" height="52" loading="lazy"><span><b>Vacation</b><small>Packing and trips</small></span></a>
+      <a href="https://apps.chhat.net/"><img src="assets/icons/own/restaurants.svg" alt="" width="52" height="52" loading="lazy"><span><b>Restaurants</b><small>Where we ate</small></span></a>
+      <a href="https://apps.chhat.net/"><img src="assets/icons/own/weight.svg" alt="" width="52" height="52" loading="lazy"><span><b>Weight</b><small>Scale and meals</small></span></a>
+      <a href="https://apps.chhat.net/"><img src="assets/icons/own/reddit.svg" alt="" width="52" height="52" loading="lazy"><span><b>Reddit Snoo</b><small>A quieter Reddit</small></span></a>
+      <a href="https://apps.chhat.net/"><img src="assets/icons/own/deal.svg" alt="" width="52" height="52" loading="lazy"><span><b>Better Deal</b><small>Reads food labels</small></span></a>
+      <a href="https://apps.chhat.net/"><img src="assets/icons/own/hub.svg" alt="" width="52" height="52" loading="lazy"><span><b>Hub</b><small>My games on the phone</small></span></a>
+      <a href="https://apps.chhat.net/"><img src="assets/icons/own/control.svg" alt="" width="52" height="52" loading="lazy"><span><b>Control</b><small>My laptop from anywhere</small></span></a>
+      <a href="https://apps.chhat.net/"><img src="assets/icons/own/adblock.svg" alt="" width="52" height="52" loading="lazy"><span><b>Ad Block</b><small>No ads on any Wi-Fi</small></span></a>
+      <a href="https://apps.chhat.net/"><img src="assets/icons/own/musu.svg" alt="" width="52" height="52" loading="lazy"><span><b>Work Tracker</b><small>Work clock</small></span></a>
+      <a href="https://apps.chhat.net/"><img src="assets/icons/own/warranty.svg" alt="" width="52" height="52" loading="lazy"><span><b>Warranty</b><small>Slips and end dates</small></span></a>
+      <a href="https://apps.chhat.net/"><img src="assets/icons/own/birthdays.svg" alt="" width="52" height="52" loading="lazy"><span><b>Birthdays</b><small>Reminds and sends wishes</small></span></a>
+    </div>
+  </section>
+  <div class="two">
+  <section class="contact" id="links">
+    <div><h2>Shorten a link</h2><p>Your own name, for as long as you like.</p></div>
+    <form class="write short" action="https://links.chhat.net/"><div class="mailrow"><input type="text" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Paste a link" aria-label="Link to shorten"></div><button class="gm" type="submit">Shorten<svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button></form>
+  </section>
+  <section class="contact" id="contact">
     <div><h2>Found a bug?</h2><p>Write to me, or use Report a problem in the app's Settings.</p></div>
     <a class="btn" href="mailto:chhat.apps@gmail.com" data-write><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>chhat.apps@gmail.com</a>
   </section>
+  </div>
   <footer><span>© 2026 Chhat</span><a href="privacy/">Privacy policy</a></footer>
 </div>
-<script src="assets/ink.js?v=1"></script>
+<script src="assets/ink.js?v=2"></script>
 </body>
 </html>

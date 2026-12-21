@@ -30,7 +30,7 @@
     if (navigator.clipboard) navigator.clipboard.writeText(MAIL).then(done, done); else done();
   }
   function openWrite() {
-    var c = document.querySelector('.contact');
+    var c = document.querySelector('#contact, .contact:not(#links)');
     if (!c) { location.href = 'mailto:' + MAIL; return; }
     c.scrollIntoView({ behavior: 'smooth', block: 'center' });
     c.classList.add('flash'); setTimeout(function () { c.classList.remove('flash'); }, 900);
@@ -40,9 +40,17 @@
     var c = e.target.closest('[data-copy]'); if (c) { e.preventDefault(); copyMail(c); }
   });
 
-  /* Personal projects */
+  /* Shorten a link: the address goes along after the #, which no server is ever sent. */
+  var short = document.querySelector('.short');
+  if (short) short.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var u = short.querySelector('input').value.trim();
+    location.href = short.action + (u ? '#to=' + encodeURIComponent(u) : '');
+  });
+
+  /* Personal projects: on home they have a part of their own */
   var foot = document.querySelector('footer, .foot');
-  if (foot) { var p = document.createElement('a'); p.href = 'https://apps.chhat.net/'; p.textContent = 'Personal projects'; foot.appendChild(p); }
+  if (foot && !document.getElementById('own')) { var p = document.createElement('a'); p.href = 'https://apps.chhat.net/'; p.textContent = 'Personal projects'; foot.appendChild(p); }
 
   /* Privacy: the title is the drop-down */
   var chips = document.querySelector('.topnav'), h1 = document.getElementById('title');
