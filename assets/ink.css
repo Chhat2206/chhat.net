@@ -38,3 +38,17 @@
 .contact .other { text-align: center; color: #aeb6c2; font-size: 15px; text-decoration: none; }
 .contact.flash { outline: 2px solid var(--blue); outline-offset: 4px; }
 footer, .foot { flex-wrap: wrap; gap: 10px 18px; }
+
+/* Contact centred (2026-12-21, "the found a bug part should be centered"). */
+.contact { flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+.contact .write { margin: 0 auto; }
+
+/* Tablets (one column below 860 px): the hero phones stay together instead of pinned to both edges, the apps go two
+   a row, and a card's screenshot keeps a phone's size rather than filling the width (Tab S9+, 2026-12-21). */
+@media (max-width: 860px) {
+  .fan { max-width: 460px; margin: 0 auto; width: 100%; }
+  .app .shot img { max-width: 230px; }
+}
+@media (min-width: 600px) and (max-width: 860px) {
+  .grid { grid-template-columns: 1fr 1fr; }
+}
