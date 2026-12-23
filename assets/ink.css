@@ -3,12 +3,13 @@
 
 @media (prefers-color-scheme: dark) {
   :root { --bg: #070910; --card: #10141d; --ink: #eef1f6; --body: #aab3c2; --mute: #6f7a8c; --line: #1b2131; --blue: #7aa2ff; }
+  body { background: radial-gradient(120% 420px at 50% -120px, color-mix(in srgb, var(--glow, #1d5fd6) 38%, transparent), transparent 70%) no-repeat, var(--bg); }
   .btn.dark { background: #eef1f6; color: #070910; }
   .btn.ghost { background: #182032; color: var(--ink); }
   .app .icon { border-color: var(--card); background: var(--card); }
   .contact { background: var(--card); border: 1px solid var(--line); }
   .tile, .gacc { background: var(--card); border-color: var(--line); }
-  .pair { background: #1b4fb4; }
+  .pair { background: linear-gradient(160deg, #1b4fb4, #0c2a66); }
   .fan img { box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .9); }
 }
 
