@@ -6,7 +6,7 @@
 (function () {
   var MAIL = 'chhat.apps@gmail.com';
   var GMAIL = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + MAIL;
-  var COLORS = { labelcam: '#f4c23d', stocks: '#22a06b', vacation: '#1eb6f0', planner: '#1f4fa8', 'moonlink-alarm': '#3d58c9', translate: '#c2610a', cards: '#1d5fd6' };
+  var COLORS = { labelcam: '#f4c23d', vacation: '#1eb6f0', planner: '#1f4fa8', 'moonlink-alarm': '#3d58c9', translate: '#c2610a', cards: '#1d5fd6' };
   /* Lucide (ISC), paths unchanged. */
   var svg = function (d, s) { return '<svg class="ic" width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; };
   var I = {
