@@ -60,6 +60,8 @@ footer, .foot { flex-wrap: wrap; gap: 10px 18px; }
 .part .btn { margin-left: auto; font-size: 16px; padding: 13px 20px; }
 .mine { --band: #e4e9f3; margin-top: 88px; padding: 64px 0 68px; background: var(--band); box-shadow: 0 0 0 100vmax var(--band); clip-path: inset(0 -100vmax); }
 @media (prefers-color-scheme: dark) { .mine { --band: #121b30; } }
+/* Dev builds (2026-12-27): the same list, on the page's own ground, between the two. */
+.devs { margin-top: 88px; }
 .own { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px 20px; margin-top: 38px; }
 .own a { display: flex; align-items: center; gap: 16px; color: var(--ink); text-decoration: none; min-width: 0; }
 .own img { width: 52px; height: 52px; border-radius: 13px; flex: none; box-shadow: 0 0 0 1px rgba(255, 255, 255, .12); transition: transform .2s; }
@@ -81,6 +83,7 @@ footer, .foot { flex-wrap: wrap; gap: 10px 18px; }
   nav .links { gap: 15px; }
   .two .contact { padding: 30px 22px; }
   nav .wide { display: none; }
+  .devs { margin-top: 64px; }
   .mine { margin-top: 64px; padding: 48px 0 52px; }
   .part { flex-wrap: wrap; }
   .part .btn { margin: 8px 0 0; width: 100%; justify-content: center; }
