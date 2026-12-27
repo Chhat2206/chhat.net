@@ -13,6 +13,7 @@
     copy: '<rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
     mail: '<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
     chev: '<path d="m6 9 6 6 6-6"/>',
+    down: '<path d="M12 5v14"/><path d="m19 12-7 7-7-7"/>',
     x: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
     grid: '<rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/>'
   };
@@ -38,6 +39,15 @@
   document.addEventListener('click', function (e) {
     var w = e.target.closest('[data-write]'); if (w) { e.preventDefault(); openWrite(); return; }
     var c = e.target.closest('[data-copy]'); if (c) { e.preventDefault(); copyMail(c); }
+  });
+
+  /* A tap that downloads an app: an arrow drops through its icon. The download itself is the link's own. */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('.own a[download]'); if (!a) return;
+    var old = a.querySelector('.dl'); if (old) { old.remove(); a.classList.remove('getting'); void a.offsetWidth; }
+    var d = document.createElement('span'); d.className = 'dl'; d.innerHTML = svg(I.down, 26);
+    a.appendChild(d); a.classList.add('getting');
+    d.addEventListener('animationend', function (ev) { if (ev.animationName === 'dl-veil') { d.remove(); a.classList.remove('getting'); } });
   });
 
   /* Shorten a link: the address goes along after the #, which no server is ever sent. */
